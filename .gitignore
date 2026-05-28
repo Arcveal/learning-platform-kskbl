@@ -1,0 +1,27 @@
+# ==================== 通用 ====================
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# ==================== 后端 ====================
+learning-platform-backend/target/
+learning-platform-backend/*.jar
+learning-platform-backend/*.war
+learning-platform-backend/.mvn/
+learning-platform-backend/mvnw
+learning-platform-backend/mvnw.cmd
+learning-platform-backend/.mvn/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==================== 前端 ====================
+learning-platform-frontend/node_modules/
+learning-platform-frontend/dist/
+learning-platform-frontend/.vite/

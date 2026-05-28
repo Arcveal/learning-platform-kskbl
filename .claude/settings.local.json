@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(java --version)",
+      "Bash(mvn --version)",
+      "Bash(mysql --version)",
+      "Bash(mkdir -p \"D:\\\\Users\\\\yelao\\\\source\\\\桌面\\\\软工大作业\\\\learning-platform-backend\\\\src\\\\main\\\\java\\\\com\\\\learning\\\\common\")",
+      "Bash(mkdir -p \"D:\\\\Users\\\\yelao\\\\source\\\\桌面\\\\软工大作业\\\\learning-platform-backend\\\\src\\\\main\\\\java\\\\com\\\\learning\\\\config\")",
+      "Bash(mkdir -p \"D:\\\\Users\\\\yelao\\\\source\\\\桌面\\\\软工大作业\\\\learning-platform-backend\\\\src\\\\main\\\\java\\\\com\\\\learning\\\\entity\")",
+      "Bash(mkdir -p \"D:\\\\Users\\\\yelao\\\\source\\\\桌面\\\\软工大作业\\\\learning-platform-backend\\\\src\\\\main\\\\java\\\\com\\\\learning\\\\repository\")",
+      "Bash(mkdir -p \"D:\\\\Users\\\\yelao\\\\source\\\\桌面\\\\软工大作业\\\\learning-platform-backend\\\\src\\\\main\\\\java\\\\com\\\\learning\\\\service\")",
+      "Bash(mkdir -p \"D:\\\\Users\\\\yelao\\\\source\\\\桌面\\\\软工大作业\\\\learning-platform-frontend\\\\src\\\\router\")",
+      "Bash(mkdir -p \"D:\\\\Users\\\\yelao\\\\source\\\\桌面\\\\软工大作业\\\\learning-platform-frontend\\\\src\\\\api\")",
+      "Bash(mkdir -p \"D:\\\\Users\\\\yelao\\\\source\\\\桌面\\\\软工大作业\\\\learning-platform-frontend\\\\src\\\\views\")",
+      "Bash(mkdir -p \"D:\\\\Users\\\\yelao\\\\source\\\\桌面\\\\软工大作业\\\\learning-platform-frontend\\\\src\\\\components\")",
+      "Bash(mkdir -p \"D:\\\\Users\\\\yelao\\\\source\\\\桌面\\\\软工大作业\\\\learning-platform-frontend\\\\src\\\\assets\")",
+      "Bash(npm install *)",
+      "Bash(mvn compile *)",
+      "Bash(npx vite *)",
+      "Bash(mysql *)",
+      "Bash(net start *)",
+      "Bash(sc query *)",
+      "Bash(sc qc *)",
+      "Bash(dir \"D:\\\\MYSQL\\\\data\\\\*.err\")",
+      "Bash(dir \"C:\\\\ProgramData\\\\MySQL\\\\MySQL Server 8.0\\\\Data\\\\*.err\")",
+      "Bash(\"D:\\\\MYSQL\\\\bin\\\\mysqld.exe\" --console)",
+      "Bash(kill %1)",
+      "Bash(wait)",
+      "Bash(icacls \"D:\\\\MYSQL\\\\Data\")",
+      "Bash(dir \"D:\\\\MYSQL\\\\Data\")",
+      "Bash(mvn spring-boot:run)",
+      "Bash(mvn clean *)",
+      "Bash(java -jar target/learning-platform-1.0.0.jar)",
+      "Bash(curl -s http://localhost:8080/api/auth/login -X POST -H \"Content-Type: application/json\" -d '{\"username\":\"admin\",\"password\":\"123456\"}')",
+      "Bash(curl -s http://localhost:8080/api/auth/login -X POST -H \"Content-Type: application/json\" -d \"{\\\\\"username\\\\\":\\\\\"admin\\\\\",\\\\\"password\\\\\":\\\\\"123456\\\\\"}\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
+      "Bash(git *)"
+    ]
+  }
+}
