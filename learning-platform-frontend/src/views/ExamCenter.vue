@@ -1,5 +1,6 @@
 <template>
-  <div class="exam-center">
+  <div class="page-container">
+    <div class="exam-center">
     <!-- 标签页切换 -->
     <el-tabs v-model="activeTab" type="border-card">
       <!-- 手动组卷 -->
@@ -232,6 +233,7 @@
         </div>
       </el-tab-pane>
     </el-tabs>
+  </div>
   </div>
 </template>
 

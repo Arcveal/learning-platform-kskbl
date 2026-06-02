@@ -1,5 +1,6 @@
 <template>
-  <div class="trading">
+  <div class="page-container">
+    <div class="trading">
     <!-- 搜索和发布 -->
     <div class="trading-header">
       <div class="header-left">
@@ -110,6 +111,7 @@
         <el-button type="primary" :loading="pubLoading" @click="handlePublish">发布</el-button>
       </template>
     </el-dialog>
+  </div>
   </div>
 </template>
 

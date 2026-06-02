@@ -37,13 +37,19 @@ api.interceptors.response.use(
   },
   (error) => {
     if (error.response) {
-      if (error.response.status === 401) {
-        ElMessage.error('登录已过期，请重新登录')
+      const status = error.response.status
+      const msg = error.response.data?.message
+      if (status === 401) {
+        // 未登录 → 清除状态并跳转登录页
+        ElMessage.error(msg || '请先登录')
         localStorage.removeItem('token')
         localStorage.removeItem('user')
-        window.location.href = '/login'
+        window.location.replace('/login')
+      } else if (status === 403) {
+        // 权限不足（token有效但无权限访问该资源）
+        ElMessage.error(msg || '权限不足')
       } else {
-        ElMessage.error(error.response.data?.message || '服务器错误')
+        ElMessage.error(msg || '服务器错误')
       }
     } else {
       ElMessage.error('网络连接失败，请检查网络')

@@ -1,5 +1,6 @@
 <template>
-  <div class="question-bank">
+  <div class="page-container">
+    <div class="question-bank">
     <!-- 筛选工具栏 -->
     <div class="toolbar">
       <div class="toolbar-left">
@@ -182,6 +183,7 @@
         </div>
       </template>
     </el-dialog>
+  </div>
   </div>
 </template>
 

@@ -1,5 +1,6 @@
 <template>
-  <div class="learning-records">
+  <div class="page-container">
+    <div class="learning-records">
     <el-tabs v-model="activeTab" type="border-card">
       <!-- 错题本 -->
       <el-tab-pane label="错题本" name="wrong">
@@ -83,6 +84,7 @@
         </div>
       </template>
     </el-dialog>
+  </div>
   </div>
 </template>
 

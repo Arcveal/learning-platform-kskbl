@@ -1,58 +1,74 @@
 <template>
-  <div class="home-page">
-    <!-- 欢迎横幅 -->
-    <div class="welcome-banner">
-      <div class="banner-text">
-        <h1>欢迎回来，{{ userName }}</h1>
-        <p>今天也要努力学习哦！知识改变命运，学习成就未来。</p>
-      </div>
-      <div class="banner-stats">
-        <div class="stat-item">
-          <span class="stat-value">{{ stats.totalQuestions }}</span>
-          <span class="stat-label">题库总量</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">{{ stats.wrongCount }}</span>
-          <span class="stat-label">错题数量</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">{{ stats.examCount }}</span>
-          <span class="stat-label">试卷数量</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">{{ stats.productCount }}</span>
-          <span class="stat-label">二手商品</span>
+  <div class="page-container">
+    <!-- ==================== 欢迎横幅 ==================== -->
+    <div class="hero-banner">
+      <div class="hero-content">
+        <div class="greeting">👋 欢迎回来，{{ userName }}</div>
+        <h1>学习综合平台</h1>
+        <p>知识改变命运，学习成就未来 —— 题库、组卷、AI助手、二手交易一站式解决</p>
+        <div class="hero-stats">
+          <div class="h-stat">
+            <div class="h-stat-num">{{ stats.totalQuestions }}</div>
+            <div class="h-stat-label">题库总量</div>
+          </div>
+          <div class="h-stat">
+            <div class="h-stat-num">{{ stats.wrongCount }}</div>
+            <div class="h-stat-label">错题数量</div>
+          </div>
+          <div class="h-stat">
+            <div class="h-stat-num">{{ stats.examCount }}</div>
+            <div class="h-stat-label">试卷数量</div>
+          </div>
+          <div class="h-stat">
+            <div class="h-stat-num">{{ stats.productCount }}</div>
+            <div class="h-stat-label">二手商品</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 快捷入口 -->
-    <div class="section-title">快捷入口</div>
-    <div class="quick-actions">
-      <div class="action-card card-hover" @click="$router.push('/questions')">
-        <el-icon :size="32" color="#165DFF"><Collection /></el-icon>
+    <!-- ==================== 快捷入口 ==================== -->
+    <div class="section-head">
+      <h3>🚀 快捷入口</h3>
+    </div>
+    <div class="quick-grid">
+      <div class="quick-card" @click="$router.push('/questions')">
+        <div class="quick-icon" style="background: #EEF2FF; color: #4F46E5;">📚</div>
         <h3>题库中心</h3>
         <p>海量题目，多科目覆盖</p>
       </div>
-      <div class="action-card card-hover" @click="$router.push('/exam')">
-        <el-icon :size="32" color="#00b42a"><Document /></el-icon>
+      <div class="quick-card" @click="$router.push('/exam')">
+        <div class="quick-icon" style="background: #F0FDF4; color: #059669;">📝</div>
         <h3>智能组卷</h3>
         <p>一键生成专属试卷</p>
       </div>
-      <div class="action-card card-hover" @click="$router.push('/ai')">
-        <el-icon :size="32" color="#ff7d00"><ChatDotRound /></el-icon>
+      <div class="quick-card" @click="$router.push('/ai')">
+        <div class="quick-icon" style="background: #F5F3FF; color: #7C3AED;">🤖</div>
         <h3>AI助手</h3>
         <p>智能问答，高效学习</p>
       </div>
-      <div class="action-card card-hover" @click="$router.push('/trading')">
-        <el-icon :size="32" color="#f53f3f"><ShoppingCart /></el-icon>
+      <div class="quick-card" @click="$router.push('/trading')">
+        <div class="quick-icon" style="background: #FFF7ED; color: #EA580C;">🛒</div>
         <h3>二手交易</h3>
         <p>学习资料自由流通</p>
       </div>
+      <div class="quick-card" @click="$router.push('/resources')">
+        <div class="quick-icon" style="background: #ECFEFF; color: #0891B2;">📂</div>
+        <h3>资源中心</h3>
+        <p>AI驱动的学习资源库</p>
+      </div>
+      <div class="quick-card" @click="$router.push('/records')">
+        <div class="quick-icon" style="background: #FDF2F8; color: #DB2777;">📊</div>
+        <h3>学习记录</h3>
+        <p>追踪学习轨迹</p>
+      </div>
     </div>
 
-    <!-- 最近试卷 -->
-    <div class="section-title mt-24">最近试卷</div>
+    <!-- ==================== 最近试卷 ==================== -->
+    <div class="section-head mt-24">
+      <h3>📋 最近试卷</h3>
+      <router-link to="/exam">查看全部 →</router-link>
+    </div>
     <el-row :gutter="16">
       <el-col :span="8" v-for="paper in recentPapers" :key="paper.id">
         <el-card class="paper-card card-hover" shadow="hover" @click="$router.push(`/exam/do/${paper.id}`)">
@@ -65,7 +81,7 @@
           <div class="paper-info">
             <div class="info-row">
               <span class="text-secondary">总分</span>
-              <span class="text-primary font-bold">{{ paper.totalScore }}分</span>
+              <span class="font-bold">{{ paper.totalScore }}分</span>
             </div>
             <div class="info-row">
               <span class="text-secondary">时长</span>
@@ -130,90 +146,84 @@ const formatDate = (dateStr) => {
 </script>
 
 <style scoped>
-.welcome-banner {
-  background: linear-gradient(135deg, rgba(22,93,255,0.15), rgba(22,93,255,0.05));
-  border: 1px solid rgba(22,93,255,0.2);
-  border-radius: 12px;
-  padding: 28px 32px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* 英雄横幅 */
+.hero-banner {
+  background: linear-gradient(135deg, #1e1b4b, #312e81, #3730a3);
+  border-radius: 20px;
+  padding: 44px;
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(124,58,237,.3), transparent 70%);
+  border-radius: 50%;
+}
+.hero-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(236,72,153,.2), transparent 70%);
+  border-radius: 50%;
+}
+.hero-content { position: relative; z-index: 1; }
+.greeting { color: rgba(255,255,255,.7); font-size: 14px; margin-bottom: 4px; }
+.hero-banner h1 { color: #fff; font-size: 32px; font-weight: 800; margin-bottom: 8px; letter-spacing: -.5px; }
+.hero-banner p { color: rgba(255,255,255,.65); font-size: 15px; margin-bottom: 24px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+.hero-stats { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+.h-stat { text-align: center; }
+.h-stat-num { color: #fff; font-size: 28px; font-weight: 700; }
+.h-stat-label { color: rgba(255,255,255,.5); font-size: 12px; margin-top: 2px; }
+
+/* 快捷入口 */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
   margin-bottom: 24px;
 }
-.banner-text h1 {
-  font-size: 22px;
-  margin-bottom: 6px;
-  color: var(--text-primary);
-}
-.banner-text p {
-  color: var(--text-secondary);
-  font-size: 14px;
-}
-.banner-stats {
-  display: flex;
-  gap: 32px;
-}
-.stat-item {
+.quick-card {
+  background: var(--card);
+  border-radius: var(--r);
+  border: 1px solid var(--b);
+  padding: 24px 16px;
   text-align: center;
-}
-.stat-value {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--primary-color);
-  display: block;
-}
-.stat-label {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.section-title {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 16px;
-}
-
-.quick-actions {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-.action-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  padding: 24px;
-  text-align: center;
-}
-.action-card h3 {
-  margin: 12px 0 6px;
-  font-size: 15px;
-  color: var(--text-primary);
-}
-.action-card p {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.paper-card {
   cursor: pointer;
+  transition: all .2s;
 }
-.paper-title {
-  font-size: 14px;
-  color: var(--text-primary);
-}
-.paper-info {
+.quick-card:hover { box-shadow: var(--shl); border-color: var(--p); transform: translateY(-2px); }
+.quick-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  margin: 0 auto 12px;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  transition: .2s;
 }
-.info-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-}
-.font-bold {
-  font-weight: 600;
-}
+.quick-card:hover .quick-icon { transform: scale(1.08); }
+.quick-card h3 { font-size: 14px; font-weight: 600; color: var(--t); margin-bottom: 4px; }
+.quick-card p { font-size: 12px; color: var(--t3); }
+
+/* 试卷卡片 */
+.paper-card { cursor: pointer; }
+.paper-title { font-size: 14px; font-weight: 600; color: var(--t); }
+.paper-info { display: flex; flex-direction: column; gap: 8px; }
+.info-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--t2); }
+
+@media (max-width: 1024px) { .quick-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .quick-grid { grid-template-columns: repeat(2, 1fr); } .hero-banner { padding: 28px 20px; } }
 </style>

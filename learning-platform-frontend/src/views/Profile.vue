@@ -1,5 +1,6 @@
 <template>
-  <div class="profile">
+  <div class="page-container">
+    <div class="profile">
     <!-- 用户信息卡片 -->
     <el-card class="profile-card">
       <div class="profile-header">
@@ -164,6 +165,7 @@
         <el-button type="primary" @click="handleSaveProfile">保存</el-button>
       </template>
     </el-dialog>
+  </div>
   </div>
 </template>
 

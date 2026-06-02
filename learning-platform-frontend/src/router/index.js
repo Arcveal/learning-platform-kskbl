@@ -49,6 +49,30 @@ const routes = [
         meta: { title: '商品详情' },
       },
       {
+        path: '/resources',
+        name: 'ResourceCenter',
+        component: () => import('@/views/ResourceCenter.vue'),
+        meta: { title: '学习资源中心' },
+      },
+      {
+        path: '/resources/search',
+        name: 'ResourceSearch',
+        component: () => import('@/views/ResourceSearch.vue'),
+        meta: { title: '资源搜索' },
+      },
+      {
+        path: '/resources/detail/:id',
+        name: 'ResourceDetail',
+        component: () => import('@/views/ResourceDetail.vue'),
+        meta: { title: '资源详情' },
+      },
+      {
+        path: '/resources/upload',
+        name: 'ResourceUpload',
+        component: () => import('@/views/ResourceUpload.vue'),
+        meta: { title: '上传资源' },
+      },
+      {
         path: '/records',
         name: 'LearningRecords',
         component: () => import('@/views/LearningRecords.vue'),

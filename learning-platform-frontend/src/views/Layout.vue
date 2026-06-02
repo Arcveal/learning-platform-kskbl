@@ -1,76 +1,36 @@
 <template>
-  <div class="layout-container">
-    <!-- 左侧边栏 -->
-    <aside class="sidebar">
-      <div class="logo-area">
-        <div class="logo-icon">
-          <el-icon :size="28"><Reading /></el-icon>
-        </div>
-        <span class="logo-text">学习综合平台</span>
-      </div>
+  <div class="app-layout">
+    <!-- 顶部毛玻璃导航栏 -->
+    <header class="app-header">
+      <div class="header-inner">
+        <!-- Logo -->
+        <router-link to="/home" class="app-logo">
+          <div class="logo-icon">学</div>
+          <span>学习综合<span class="logo-accent">平台</span></span>
+        </router-link>
 
-      <el-menu
-        :default-active="activeMenu"
-        router
-        class="sidebar-menu"
-      >
-        <el-menu-item index="/home">
-          <el-icon><DataAnalysis /></el-icon>
-          <span>学习概览</span>
-        </el-menu-item>
-        <el-menu-item index="/questions">
-          <el-icon><Collection /></el-icon>
-          <span>题库中心</span>
-        </el-menu-item>
-        <el-menu-item index="/exam">
-          <el-icon><Document /></el-icon>
-          <span>智能组卷</span>
-        </el-menu-item>
-        <el-menu-item index="/ai">
-          <el-icon><ChatDotRound /></el-icon>
-          <span>AI助手</span>
-        </el-menu-item>
-        <el-menu-item index="/trading">
-          <el-icon><ShoppingCart /></el-icon>
-          <span>二手交易</span>
-        </el-menu-item>
-        <el-menu-item index="/records">
-          <el-icon><Clock /></el-icon>
-          <span>学习记录</span>
-        </el-menu-item>
-        <el-menu-item index="/profile">
-          <el-icon><User /></el-icon>
-          <span>个人中心</span>
-        </el-menu-item>
-        <el-menu-item index="/settings">
-          <el-icon><Setting /></el-icon>
-          <span>系统设置</span>
-        </el-menu-item>
-      </el-menu>
-    </aside>
+        <!-- 导航菜单 -->
+        <nav class="app-nav">
+          <router-link to="/home" :class="{ active: $route.path === '/home' }">学习概览</router-link>
+          <router-link to="/questions" :class="{ active: $route.path.startsWith('/questions') }">题库中心</router-link>
+          <router-link to="/exam" :class="{ active: $route.path.startsWith('/exam') }">智能组卷</router-link>
+          <router-link to="/ai" :class="{ active: $route.path === '/ai' }">AI助手</router-link>
+          <router-link to="/trading" :class="{ active: $route.path.startsWith('/trading') }">二手交易</router-link>
+          <router-link to="/resources" :class="{ active: $route.path.startsWith('/resources') }">📂 资源中心</router-link>
+          <router-link to="/records" :class="{ active: $route.path === '/records' }">学习记录</router-link>
+        </nav>
 
-    <!-- 右侧内容区 -->
-    <div class="main-area">
-      <!-- 顶部导航栏 -->
-      <header class="top-header">
-        <div class="header-left">
-          <el-breadcrumb separator="/">
-            <el-breadcrumb-item :to="{ path: '/home' }">首页</el-breadcrumb-item>
-            <el-breadcrumb-item v-if="currentTitle">{{ currentTitle }}</el-breadcrumb-item>
-          </el-breadcrumb>
-        </div>
-        <div class="header-right">
-          <el-badge :value="3" :max="99" class="header-badge">
-            <el-icon :size="20"><Bell /></el-icon>
-          </el-badge>
-          <el-badge :value="5" :max="99" class="header-badge">
-            <el-icon :size="20"><Message /></el-icon>
-          </el-badge>
+        <!-- 用户区 -->
+        <div class="app-user">
+          <div class="notif-btn" title="消息通知">
+            <el-icon :size="18"><Bell /></el-icon>
+            <span class="notif-dot"></span>
+          </div>
           <el-dropdown @command="handleUserCommand">
             <span class="user-info">
-              <el-avatar :size="32" :src="userAvatar" />
+              <div class="user-avatar">{{ userName.charAt(0) }}</div>
               <span class="username">{{ userName }}</span>
-              <el-icon><ArrowDown /></el-icon>
+              <el-icon class="arrow-icon"><ArrowDown /></el-icon>
             </span>
             <template #dropdown>
               <el-dropdown-menu>
@@ -81,45 +41,37 @@
             </template>
           </el-dropdown>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <!-- 主内容区 -->
-      <main class="main-content">
-        <router-view />
-      </main>
+    <!-- 主内容区 -->
+    <div class="app-body">
+      <router-view />
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed, ref, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { Bell, ArrowDown } from '@element-plus/icons-vue'
 import { getProfile } from '@/api/auth'
 
-const route = useRoute()
 const router = useRouter()
-
-const userName = ref('')
-const userAvatar = ref('')
-
-const activeMenu = computed(() => route.path)
-const currentTitle = computed(() => route.meta?.title || '')
+const userName = ref('同学')
 
 onMounted(async () => {
   try {
     const res = await getProfile()
     const user = res.data
-    // 保存用户信息到localStorage
     localStorage.setItem('user', JSON.stringify(user))
-    userName.value = user.nickname || user.username
-    userAvatar.value = user.avatar || ''
+    userName.value = user.nickname || user.username || '同学'
   } catch {
-    // 如果获取失败尝试从本地缓存读取
     const cached = localStorage.getItem('user')
     if (cached) {
       try {
         const user = JSON.parse(cached)
-        userName.value = user.nickname || user.username
+        userName.value = user.nickname || user.username || '同学'
       } catch {}
     }
   }
@@ -139,114 +91,151 @@ const handleUserCommand = (command) => {
 </script>
 
 <style scoped>
-.layout-container {
-  display: flex;
-  height: 100vh;
-  overflow: hidden;
+.app-layout {
+  min-height: 100vh;
+  position: relative;
 }
 
-/* 侧边栏 */
-.sidebar {
-  width: 240px;
-  min-width: 240px;
-  background: var(--bg-sidebar);
-  border-right: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
+/* ==================== 顶部导航栏 ==================== */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 10px 24px;
 }
 
-.logo-area {
-  height: 64px;
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
-  padding: 0 20px;
-  gap: 12px;
-  border-bottom: 1px solid var(--border-color);
+  gap: 20px;
+  background: rgba(255,255,255,.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 16px;
+  padding: 10px 20px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.06);
 }
 
+/* Logo */
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--t);
+  flex-shrink: 0;
+}
+.app-logo .logo-accent { color: var(--p); }
 .logo-icon {
-  width: 40px;
-  height: 40px;
-  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--p), var(--ai));
+  border-radius: var(--rs);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-}
-
-.logo-text {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: 1px;
+  box-shadow: 0 4px 12px rgba(79,70,229,.25);
 }
 
-.sidebar-menu {
+/* 导航链接 */
+.app-nav {
+  display: flex;
+  gap: 2px;
+  background: rgba(0,0,0,.03);
+  border-radius: var(--rs);
+  padding: 3px;
   flex: 1;
-  padding: 12px 0;
+  justify-content: center;
+  overflow-x: auto;
+}
+.app-nav a {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t2);
+  text-decoration: none;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.app-nav a:hover {
+  color: var(--t);
+  background: rgba(255,255,255,.6);
+}
+.app-nav a.active,
+.app-nav a.router-link-exact-active {
+  color: var(--p);
+  font-weight: 600;
+  background: #fff;
+  box-shadow: var(--sh);
 }
 
-/* 主区域 */
-.main-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-/* 顶部导航栏 */
-.top-header {
-  height: 64px;
-  min-height: 64px;
-  background: var(--bg-header);
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-}
-
-.header-right {
+/* 用户区 */
+.app-user {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
+  flex-shrink: 0;
 }
-
-.header-badge {
+.notif-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0,0,0,.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  color: var(--text-secondary);
+  color: var(--t2);
+  transition: .15s;
 }
-.header-badge:hover {
-  color: var(--primary-color);
+.notif-btn:hover { background: rgba(0,0,0,.06); color: var(--t); }
+.notif-dot {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  background: var(--r);
+  border-radius: 50%;
+  border: 2px solid #fff;
 }
-
 .user-info {
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  color: var(--text-primary);
-  font-size: 14px;
+  font-size: 13px;
+  color: var(--t2);
 }
-.username {
-  max-width: 100px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F97316, #EF4444);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
 }
+.username { max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arrow-icon { font-size: 12px; }
 
-/* 主内容区 */
-.main-content {
-  flex: 1;
-  padding: 24px;
-  overflow-y: auto;
-  background: var(--bg-dark);
+/* ==================== 主内容 ==================== */
+.app-body {
+  padding-top: 80px;
 }
 </style>

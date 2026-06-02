@@ -34,7 +34,24 @@
       "Bash(curl -s http://localhost:8080/api/auth/login -X POST -H \"Content-Type: application/json\" -d '{\"username\":\"admin\",\"password\":\"123456\"}')",
       "Bash(curl -s http://localhost:8080/api/auth/login -X POST -H \"Content-Type: application/json\" -d \"{\\\\\"username\\\\\":\\\\\"admin\\\\\",\\\\\"password\\\\\":\\\\\"123456\\\\\"}\")",
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
-      "Bash(git *)"
+      "Bash(git *)",
+      "Bash(where mvn *)",
+      "Read(//c/Program Files/**)",
+      "Bash(where mysql *)",
+      "Bash(winget *)",
+      "Bash(curl *)",
+      "Bash(where mysqld *)",
+      "Read(//c/Program Files \\(x86\\)/**)",
+      "Bash(unzip *)",
+      "Bash(cmd.exe *)",
+      "Bash(where java *)",
+      "Read(//d/Java/**)",
+      "Bash(C:/Program Files/MySQL/MySQL Server 8.4/bin/mysqld *)",
+      "Bash(mkdir *)",
+      "Bash(\"C:/Program Files/MySQL/MySQL Server 8.4/bin/mysql\" -u root -e \"CREATE DATABASE IF NOT EXISTS learning_platform DEFAULT CHARACTER SET utf8mb4;\")",
+      "Bash(\"C:/Program Files/MySQL/MySQL Server 8.4/bin/mysql\" -u root -e \"ALTER USER 'root'@'localhost' IDENTIFIED BY 'qjhQJH20060520'; FLUSH PRIVILEGES;\")",
+      "Bash(C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot/bin/java *)",
+      "Bash(npm run *)"
     ]
   }
 }

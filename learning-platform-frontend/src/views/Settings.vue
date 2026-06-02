@@ -1,5 +1,6 @@
 <template>
-  <div class="settings">
+  <div class="page-container">
+    <div class="settings">
     <el-card class="settings-section">
       <template #header><span class="section-title">修改密码</span></template>
       <el-form :model="pwdForm" :rules="pwdRules" ref="pwdFormRef" label-width="100px" style="max-width: 450px">
@@ -67,6 +68,7 @@
         </div>
       </div>
     </el-card>
+  </div>
   </div>
 </template>
 

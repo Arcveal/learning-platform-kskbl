@@ -348,19 +348,20 @@ const formatContent = (text) => {
 </script>
 
 <style scoped>
-.ai-layout { display: flex; height: calc(100vh - 140px); gap: 0; }
+.ai-layout { display: flex; height: calc(100vh - 96px); gap: 0; }
 
 /* 左侧对话列表 */
 .ai-sidebar {
   width: 220px;
   min-width: 220px;
-  background: var(--bg-sidebar);
-  border-right: 1px solid var(--border-color);
-  border-radius: 8px 0 0 8px;
+  background: rgba(255,255,255,.6);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid var(--b);
+  border-radius: var(--r) 0 0 var(--r);
   display: flex;
   flex-direction: column;
 }
-.ai-sidebar-header { padding: 12px; border-bottom: 1px solid var(--border-color); }
+.ai-sidebar-header { padding: 12px; border-bottom: 1px solid var(--b); }
 .conversation-list { flex: 1; overflow-y: auto; padding: 8px; }
 .conv-item {
   padding: 10px 12px;
@@ -370,10 +371,10 @@ const formatContent = (text) => {
   position: relative;
   transition: all 0.2s;
 }
-.conv-item:hover { background: rgba(22,93,255,0.1); }
-.conv-item.active { background: rgba(22,93,255,0.15); border-left: 3px solid var(--primary-color); }
-.conv-title { font-size: 13px; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 24px; }
-.conv-time { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.conv-item:hover { background: var(--pl); }
+.conv-item.active { background: var(--pl); border-left: 3px solid var(--p); }
+.conv-title { font-size: 13px; color: var(--t); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 24px; }
+.conv-time { font-size: 11px; color: var(--t3); margin-top: 4px; }
 .conv-delete { position: absolute; right: 4px; top: 8px; opacity: 0; }
 .conv-item:hover .conv-delete { opacity: 1; }
 
@@ -382,26 +383,18 @@ const formatContent = (text) => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: var(--bg-card);
-  border-radius: 0 8px 8px 0;
-  border: 1px solid var(--border-color);
+  background: var(--card);
+  border-radius: 0 var(--r) var(--r) 0;
+  border: 1px solid var(--b);
   border-left: none;
 }
 
-.chat-messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 20px;
-}
-.chat-empty {
-  text-align: center;
-  padding: 60px 20px;
-  color: var(--text-muted);
-}
-.chat-empty h3 { margin: 16px 0 8px; color: var(--text-secondary); }
+.chat-messages { flex: 1; overflow-y: auto; padding: 20px; }
+.chat-empty { text-align: center; padding: 60px 20px; color: var(--t3); }
+.chat-empty h3 { margin: 16px 0 8px; color: var(--t2); }
 .quick-prompts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
 .prompt-tag { cursor: pointer; transition: all 0.2s; }
-.prompt-tag:hover { background: var(--primary-color); color: #fff; }
+.prompt-tag:hover { background: var(--p); color: #fff; }
 
 /* 消息气泡 */
 .message-row { display: flex; gap: 12px; margin-bottom: 20px; }
@@ -409,27 +402,27 @@ const formatContent = (text) => {
 .msg-avatar { flex-shrink: 0; }
 .msg-bubble { max-width: 75%; padding: 12px 16px; border-radius: 12px; }
 .bubble-user {
-  background: var(--primary-color);
+  background: var(--p);
   color: #fff;
   border-bottom-right-radius: 4px;
 }
 .bubble-ai {
-  background: var(--bg-input);
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
+  background: var(--bg);
+  color: var(--t);
+  border: 1px solid var(--b);
   border-bottom-left-radius: 4px;
 }
 .msg-content { font-size: 14px; line-height: 1.8; word-break: break-word; }
-.msg-content pre { background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 6px; overflow-x: auto; margin: 6px 0; font-size: 13px; }
-.msg-time { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+.msg-content pre { background: #1e293b; color: #e2e8f0; padding: 10px 14px; border-radius: 8px; overflow-x: auto; margin: 6px 0; font-size: 13px; }
+.msg-time { font-size: 11px; color: var(--t3); margin-top: 6px; }
 .bubble-user .msg-time { color: rgba(255,255,255,0.7); }
 
 /* 思考动画 */
-.thinking-dots { color: var(--text-muted); font-size: 14px; }
+.thinking-dots { color: var(--t3); font-size: 14px; }
 .dots::after { content: ''; animation: dots 1.5s infinite; }
 @keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
 
 /* 输入区 */
-.chat-input-area { padding: 16px; border-top: 1px solid var(--border-color); }
+.chat-input-area { padding: 16px; border-top: 1px solid var(--b); }
 .input-tools { display: flex; gap: 8px; }
 </style>

@@ -1,5 +1,6 @@
 <template>
-  <div class="do-exam">
+  <div class="page-container">
+    <div class="do-exam">
     <!-- 试卷信息头 -->
     <div class="exam-header" v-if="paper">
       <div class="exam-info">
@@ -132,6 +133,7 @@
         </div>
       </el-card>
     </div>
+  </div>
   </div>
 </template>
 

@@ -1,5 +1,6 @@
 <template>
-  <div class="product-detail" v-loading="loading">
+  <div class="page-container">
+    <div class="product-detail" v-loading="loading">
     <div class="detail-breadcrumb mb-16">
       <el-breadcrumb separator=">">
         <el-breadcrumb-item :to="{ path: '/trading' }">二手交易</el-breadcrumb-item>
@@ -108,6 +109,7 @@
         <el-button type="primary" @click="$router.push('/profile')">查看订单</el-button>
       </template>
     </el-dialog>
+  </div>
   </div>
 </template>
 
